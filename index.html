@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контрольная работа: Разработка алгоритмов и программ</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    .header-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .header-card p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 15px;
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Форма ученика */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field label .req {
+      color: var(--danger);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-alt);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .info-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s, background-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+    }
+
+    /* Уведомления / сообщения об ошибках (без alert) */
+    .alert {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+
+    /* Верхняя панель во время теста */
+    .quiz-topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .student-pill {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pill.timer {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Вопросы */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.answered {
+      border-color: #bfdbfe;
+    }
+
+    .question-card.unanswered-highlight {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .question-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-number {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-topic {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .q-code {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      white-space: pre;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+      font-size: 15px;
+    }
+
+    .option-label:hover {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 500;
+    }
+
+    /* Результаты */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-box .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-box.grade-5 { background: var(--success-soft); border-color: #bbf7d0; }
+    .stat-box.grade-5 .stat-value { color: var(--success); }
+
+    .stat-box.grade-4 { background: var(--primary-soft); border-color: #bfdbfe; }
+    .stat-box.grade-4 .stat-value { color: var(--primary); }
+
+    .stat-box.grade-3 { background: var(--warning-soft); border-color: #fde68a; }
+    .stat-box.grade-3 .stat-value { color: var(--warning); }
+
+    .stat-box.grade-2 { background: var(--danger-soft); border-color: #fecaca; }
+    .stat-box.grade-2 .stat-value { color: var(--danger); }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .meta-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-table td:first-child {
+      color: var(--text-muted);
+      width: 40%;
+      font-weight: 600;
+    }
+
+    /* Детальный отчёт */
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+
+    .review-item.correct {
+      border-left: 5px solid var(--success);
+      background: #fbfffc;
+    }
+
+    .review-item.wrong {
+      border-left: 5px solid var(--danger);
+      background: #fffbfb;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-badge.fail {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .review-answer {
+      font-size: 14px;
+      margin: 6px 0 0;
+      color: var(--text-muted);
+    }
+
+    .review-answer strong {
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 720px) {
+      .form-grid,
+      .info-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .header-card,
+      .card,
+      .question-card {
+        padding: 20px 18px;
+      }
+
+      .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions-row .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка -->
+    <header class="header-card">
+      <div class="badge">Информатика • Контрольная работа</div>
+      <h1>Обобщение и систематизация знаний. Разработка алгоритмов и программ</h1>
+      <p>Выберите один правильный ответ в каждом из 10 вопросов. После завершения вы сможете скачать готовый отчёт с результатом.</p>
+    </header>
+
+    <!-- ЭКРАН 1: Ввод данных ученика -->
+    <section id="startScreen" class="card">
+      <h2 class="card-title">Данные ученика</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="lastName">Фамилия <span class="req">*</span></label>
+          <input type="text" id="lastName" placeholder="Например: Иванов" autocomplete="family-name" />
+        </div>
+        <div class="field">
+          <label for="firstName">Имя <span class="req">*</span></label>
+          <input type="text" id="firstName" placeholder="Например: Алексей" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Класс <span class="req">*</span></label>
+          <input type="text" id="studentClass" placeholder="Например: 8А" />
+        </div>
+      </div>
+
+      <div id="startError" class="alert alert-error" role="alert"></div>
+
+      <div class="info-strip">
+        <div class="info-item">
+          <strong>10 вопросов</strong>
+          <span>По одному правильному ответу</span>
+        </div>
+        <div class="info-item">
+          <strong>Перемешивание</strong>
+          <span>Случайный порядок вопросов и ответов</span>
+        </div>
+        <div class="info-item">
+          <strong>Шкала оценивания</strong>
+          <span>5: 90–100% • 4: 75–89% • 3: 50–74% • 2: &lt;50%</span>
+        </div>
+      </div>
+
+      <div class="actions-row" style="justify-content: flex-end;">
+        <button id="startBtn" type="button" class="btn btn-primary">
+          Начать контрольную
+        </button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: Прохождение теста -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-topbar">
+        <div class="topbar-row">
+          <div id="studentDisplay" class="student-pill"></div>
+          <div class="meta-pills">
+            <span id="answeredPill" class="pill">Отвечено: 0 из 10</span>
+            <span id="timerPill" class="pill timer">Время: 00:00</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="questionsContainer"></div>
+
+      <div class="card">
+        <div id="quizError" class="alert alert-error" style="margin-top: 0; margin-bottom: 14px;" role="alert"></div>
+        <div class="actions-row" style="margin-top: 0;">
+          <span style="font-size: 14px; color: var(--text-muted);">
+            Проверьте все ответы перед отправкой работы.
+          </span>
+          <button id="submitBtn" type="button" class="btn btn-success">
+            Завершить и проверить
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: Итоги и отчёт -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <h2 class="card-title">Итоги контрольной работы</h2>
+
+        <table class="meta-table">
+          <tbody>
+            <tr>
+              <td>ФИО ученика</td>
+              <td id="resFullName"></td>
+            </tr>
+            <tr>
+              <td>Класс</td>
+              <td id="resClass"></td>
+            </tr>
+            <tr>
+              <td>Дата и время прохождения</td>
+              <td id="resDateTime"></td>
+            </tr>
+            <tr>
+              <td>Затраченное время</td>
+              <td id="resDuration"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div id="resScore" class="stat-value">0 / 10</div>
+            <div class="stat-label">Правильных ответов</div>
+          </div>
+          <div class="stat-box">
+            <div id="resPercent" class="stat-value">0%</div>
+            <div class="stat-label">Процент выполнения</div>
+          </div>
+          <div id="gradeBox" class="stat-box">
+            <div id="resGrade" class="stat-value">—</div>
+            <div class="stat-label">Оценка (5-балльная)</div>
+          </div>
+          <div class="stat-box">
+            <div id="resTimeShort" class="stat-value">00:00</div>
+            <div class="stat-label">Время работы</div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="downloadReportBtn" type="button" class="btn btn-primary">
+            ⬇ Скачать отчёт (.html)
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Развёрнутый отчёт по вопросам</h2>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Автономное приложение • Работает без подключения к интернету
+    </div>
+  </div>
+
+  <script>
+    // === БАНК ВОПРОСОВ (ровно 10 вопросов) ===
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        topic: "Понятие и свойства алгоритма",
+        text: "Какое свойство алгоритма означает, что он должен приводить к получению результата за конечное число шагов?",
+        options: [
+          "Результативность (конечность)",
+          "Дискретность",
+          "Массовость",
+          "Понятность"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 2,
+        topic: "Свойства алгоритма",
+        text: "Свойство алгоритма, согласно которому каждый его шаг должен быть чётким и однозначным, не допускающим двойного толкования, называется:",
+        options: [
+          "Детерминированность (определённость)",
+          "Массовость",
+          "Результативность",
+          "Конечность"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 3,
+        topic: "Блок-схемы",
+        text: "Какая геометрическая фигура используется в блок-схеме для обозначения проверки условия (ветвления)?",
+        options: [
+          "Ромб",
+          "Прямоугольник",
+          "Овал",
+          "Параллелограмм"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 4,
+        topic: "Базовые алгоритмические конструкции",
+        text: "Как называется базовая алгоритмическая конструкция, в которой команды выполняются одна за другой ровно один раз в порядке их записи?",
+        options: [
+          "Следование (линейный алгоритм)",
+          "Ветвление",
+          "Цикл с предусловием",
+          "Цикл с параметром"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 5,
+        topic: "Трассировка алгоритма",
+        text: "Определите значение переменной s после выполнения следующего фрагмента алгоритма:",
+        code: "s = 0\nfor i in range(1, 5):\n    s = s + i\n# Чему равно s?",
+        options: [
+          "10",
+          "15",
+          "5",
+          "4"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 6,
+        topic: "Трассировка ветвления",
+        text: "Определите значение переменной y после выполнения фрагмента программы при x = 6:",
+        code: "if x > 5:\n    y = x * 2\nelse:\n    y = x + 3\n# Чему равно y?",
+        options: [
+          "12",
+          "9",
+          "6",
+          "18"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 7,
+        topic: "Типы данных",
+        text: "Какой тип данных в языке Python используется для хранения логических значений True (истина) и False (ложь)?",
+        options: [
+          "bool",
+          "int",
+          "float",
+          "str"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 8,
+        topic: "Этапы разработки программы",
+        text: "Какой этап разработки программы следует непосредственно после постановки задачи и построения математической модели?",
+        options: [
+          "Разработка алгоритма",
+          "Тестирование и отладка",
+          "Эксплуатация программы",
+          "Публикация в интернете"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 9,
+        topic: "Компиляция и интерпретация",
+        text: "В чём основное отличие компилятора от интерпретатора?",
+        options: [
+          "Компилятор переводит всю программу в машинный код целиком до запуска, а интерпретатор выполняет её построчно",
+          "Интерпретатор работает только с графикой, а компилятор — только с числами",
+          "Компилятор не находит синтаксические ошибки",
+          "Интерпретатор всегда создаёт отдельный исполняемый файл .exe"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 10,
+        topic: "Отладка и тестирование",
+        text: "Как называется процесс поиска и исправления ошибок в уже написанной программе?",
+        options: [
+          "Отладка",
+          "Компиляция",
+          "Кодирование",
+          "Форматирование"
+        ],
+        correctIndex: 0
+      }
+    ];
+
+    // === СОСТОЯНИЕ ПРИЛОЖЕНИЯ ===
+    let student = { lastName: "", firstName: "", studentClass: "" };
+    let activeQuestions = []; // Перемешанные вопросы и варианты
+    let answers = {}; // { questionId: selectedShuffledIndex }
+    let startTime = null;
+    let endTime = null;
+    let timerInterval = null;
+    let lastReportData = null;
+
+    // === УТИЛИТЫ ===
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDuration(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function formatDurationVerbose(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      if (mins === 0) return `${secs} сек.`;
+      return `${mins} мин. ${secs} сек.`;
+    }
+
+    function calculateGrade(percent) {
+      if (percent >= 90) return 5;
+      if (percent >= 75) return 4;
+      if (percent >= 50) return 3;
+      return 2;
+    }
+
+    function sanitizeFileName(str) {
+      return str.trim().replace(/[\\/:*?"<>|\s]+/g, "_");
+    }
+
+    function showAlert(el, message) {
+      el.textContent = message;
+      el.classList.add("show");
+    }
+
+    function hideAlert(el) {
+      el.textContent = "";
+      el.classList.remove("show");
+    }
+
+    // === ЭЛЕМЕНТЫ DOM ===
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const lastNameInput = document.getElementById("lastName");
+    const firstNameInput = document.getElementById("firstName");
+    const studentClassInput = document.getElementById("studentClass");
+    const startError = document.getElementById("startError");
+    const startBtn = document.getElementById("startBtn");
+
+    const studentDisplay = document.getElementById("studentDisplay");
+    const answeredPill = document.getElementById("answeredPill");
+    const timerPill = document.getElementById("timerPill");
+    const progressFill = document.getElementById("progressFill");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const quizError = document.getElementById("quizError");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const resFullName = document.getElementById("resFullName");
+    const resClass = document.getElementById("resClass");
+    const resDateTime = document.getElementById("resDateTime");
+    const resDuration = document.getElementById("resDuration");
+    const resScore = document.getElementById("resScore");
+    const resPercent = document.getElementById("resPercent");
+    const resGrade = document.getElementById("resGrade");
+    const gradeBox = document.getElementById("gradeBox");
+    const resTimeShort = document.getElementById("resTimeShort");
+    const reviewContainer = document.getElementById("reviewContainer");
+    const downloadReportBtn = document.getElementById("downloadReportBtn");
+
+    // === ПОДГОТОВКА ТЕСТА ===
+    function prepareQuestions() {
+      const shuffledQuestions = shuffleArray(QUESTION_BANK);
+      activeQuestions = shuffledQuestions.map((q) => {
+        const optionObjects = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          ...q,
+          options: shuffleArray(optionObjects)
+        };
+      });
+      answers = {};
+    }
+
+    function updateProgressUI() {
+      const answeredCount = Object.keys(answers).length;
+      const total = activeQuestions.length;
+      answeredPill.textContent = `Отвечено: ${answeredCount} из ${total}`;
+      progressFill.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+    }
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+
+      activeQuestions.forEach((q, qIdx) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${q.id}`;
+
+        const optionsHtml = q.options
+          .map((opt, optIdx) => {
+            const radioName = `question_${q.id}`;
+            const inputId = `q_${q.id}_opt_${optIdx}`;
+            return `
+              <label class="option-label" for="${inputId}">
+                <input
+                  type="radio"
+                  id="${inputId}"
+                  name="${radioName}"
+                  value="${optIdx}"
+                />
+                <span>${escapeHtml(opt.text)}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        const codeHtml = q.code
+          ? `<pre class="q-code">${escapeHtml(q.code)}</pre>`
+          : "";
+
+        card.innerHTML = `
+          <div class="question-head">
+            <span class="q-number">Вопрос ${qIdx + 1} из ${activeQuestions.length}</span>
+            <span class="q-topic">${escapeHtml(q.topic)}</span>
+          </div>
+          <p class="q-text">${escapeHtml(q.text)}</p>
+          ${codeHtml}
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+        `;
+
+        // Обработка выбора варианта
+        const radios = card.querySelectorAll('input[type="radio"]');
+        radios.forEach((radio) => {
+          radio.addEventListener("change", () => {
+            answers[q.id] = Number(radio.value);
+            card.classList.add("answered");
+            card.classList.remove("unanswered-highlight");
+            hideAlert(quizError);
+
+            card.querySelectorAll(".option-label").forEach((lbl) => {
+              lbl.classList.remove("selected");
+            });
+            radio.closest(".option-label").classList.add("selected");
+
+            updateProgressUI();
+          });
+        });
+
+        questionsContainer.appendChild(card);
+      });
+
+      updateProgressUI();
+    }
+
+    function startTimer() {
+      startTime = new Date();
+      timerPill.textContent = "Время: 00:00";
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const diffSec = Math.floor((Date.now() - startTime.getTime()) / 1000);
+        timerPill.textContent = `Время: ${formatDuration(diffSec)}`;
+      }, 1000);
+    }
+
+    // === СТАРТ ===
+    startBtn.addEventListener("click", () => {
+      const lastName = lastNameInput.value.trim();
+      const firstName = firstNameInput.value.trim();
+      const studentClass = studentClassInput.value.trim();
+
+      if (!lastName || !firstName || !studentClass) {
+        showAlert(startError, "Пожалуйста, заполните Фамилию, Имя и Класс перед началом контрольной.");
+        return;
+      }
+
+      hideAlert(startError);
+      hideAlert(quizError);
+
+      student = { lastName, firstName, studentClass };
+      studentDisplay.textContent = `Ученик: ${student.lastName} ${student.firstName} (${student.studentClass})`;
+
+      prepareQuestions();
+      renderQuestions();
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startTimer();
+    });
+
+    // === ЗАВЕРШЕНИЕ И ПРОВЕРКА ===
+    submitBtn.addEventListener("click", () => {
+      const unanswered = activeQuestions.filter((q) => answers[q.id] === undefined);
+
+      if (unanswered.length > 0) {
+        unanswered.forEach((q) => {
+          const card = document.getElementById(`q-card-${q.id}`);
+          if (card) card.classList.add("unanswered-highlight");
+        });
+
+        const firstUnansweredCard = document.getElementById(`q-card-${unanswered[0].id}`);
+        if (firstUnansweredCard) {
+          firstUnansweredCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        showAlert(
+          quizError,
+          `Ответьте на все вопросы перед завершением. Осталось без ответа: ${unanswered.length}.`
+        );
+        return;
+      }
+
+      clearInterval(timerInterval);
+      endTime = new Date();
+      const durationSeconds = Math.max(1, Math.round((endTime.getTime() - startTime.getTime()) / 1000));
+
+      let correctCount = 0;
+      const details = activeQuestions.map((q, index) => {
+        const selectedIdx = answers[q.id];
+        const selectedOption = q.options[selectedIdx];
+        const correctOption = q.options.find((opt) => opt.isCorrect);
+        const isCorrect = Boolean(selectedOption && selectedOption.isCorrect);
+        if (isCorrect) correctCount++;
+
+        return {
+          number: index + 1,
+          topic: q.topic,
+          text: q.text,
+          code: q.code || "",
+          selectedText: selectedOption ? selectedOption.text : "Не выбрано",
+          correctText: correctOption ? correctOption.text : "",
+          isCorrect
+        };
+      });
+
+      const total = activeQuestions.length;
+      const percent = Math.round((correctCount / total) * 100);
+      const grade = calculateGrade(percent);
+      const dateTimeStr = endTime.toLocaleString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      lastReportData = {
+        fullName: `${student.lastName} ${student.firstName}`,
+        lastName: student.lastName,
+        studentClass: student.studentClass,
+        dateTime: dateTimeStr,
+        durationFormatted: formatDuration(durationSeconds),
+        durationVerbose: formatDurationVerbose(durationSeconds),
+        correctCount,
+        total,
+        percent,
+        grade,
+        details
+      };
+
+      renderResults(lastReportData);
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function renderResults(data) {
+      resFullName.textContent = data.fullName;
+      resClass.textContent = data.studentClass;
+      resDateTime.textContent = data.dateTime;
+      resDuration.textContent = data.durationVerbose;
+
+      resScore.textContent = `${data.correctCount} / ${data.total}`;
+      resPercent.textContent = `${data.percent}%`;
+      resGrade.textContent = String(data.grade);
+      resTimeShort.textContent = data.durationFormatted;
+
+      gradeBox.className = `stat-box grade-${data.grade}`;
+
+      reviewContainer.innerHTML = data.details
+        .map((item) => {
+          const codeHtml = item.code
+            ? `<pre class="q-code" style="margin: 10px 0;">${escapeHtml(item.code)}</pre>`
+            : "";
+          return `
+            <div class="review-item ${item.isCorrect ? "correct" : "wrong"}">
+              <div class="review-head">
+                <strong>Вопрос ${item.number}. ${escapeHtml(item.topic)}</strong>
+                <span class="status-badge ${item.isCorrect ? "ok" : "fail"}">
+                  ${item.isCorrect ? "✓ Верно" : "✗ Неверно"}
+                </span>
+              </div>
+              <div style="font-size: 15px; margin-bottom: 6px;">${escapeHtml(item.text)}</div>
+              ${codeHtml}
+              <p class="review-answer">
+                Выбранный ответ: <strong>${escapeHtml(item.selectedText)}</strong>
+              </p>
+              ${
+                item.isCorrect
+                  ? ""
+                  : `<p class="review-answer" style="color: #166534;">Правильный ответ: <strong>${escapeHtml(item.correctText)}</strong></p>`
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // === СКАЧИВАНИЕ HTML-ОТЧЁТА ===
+    function buildReportHtml(data) {
+      const rows = data.details
+        .map(
+          (item) => `
+            <tr>
+              <td>${item.number}</td>
+              <td>
+                <strong>${escapeHtml(item.topic)}</strong><br />
+                ${escapeHtml(item.text)}
+                ${item.code ? `<pre style="background:#f1f5f9;padding:8px;border-radius:6px;margin:6px 0 0;font-size:12px;">${escapeHtml(item.code)}</pre>` : ""}
+              </td>
+              <td>${escapeHtml(item.selectedText)}</td>
+              <td style="font-weight:700;color:${item.isCorrect ? "#15803d" : "#b91c1c"};text-align:center;">
+                ${item.isCorrect ? "Верно" : "Неверно"}
+              </td>
+            </tr>
+          `
+        )
+        .join("");
+
+      return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Отчёт — ${escapeHtml(data.fullName)} (${escapeHtml(data.studentClass)})</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 24px; }
+    .wrap { max-width: 900px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #1e3a8a; }
+    .sub { margin: 0 0 20px; color: #475569; font-size: 14px; }
+    .meta { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+    .meta td { padding: 8px 10px; border: 1px solid #cbd5e1; }
+    .meta td:first-child { background: #f1f5f9; font-weight: 700; width: 35%; }
+    .report { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .report th, .report td { padding: 10px; border: 1px solid #cbd5e1; vertical-align: top; text-align: left; }
+    .report th { background: #1e3a8a; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Отчёт по контрольной работе</h1>
+    <p class="sub">Тема: «Обобщение и систематизация знаний. Разработка алгоритмов и программ»</p>
+
+    <table class="meta">
+      <tr><td>ФИО ученика</td><td>${escapeHtml(data.fullName)}</td></tr>
+      <tr><td>Класс</td><td>${escapeHtml(data.studentClass)}</td></tr>
+      <tr><td>Дата и время прохождения</td><td>${escapeHtml(data.dateTime)}</td></tr>
+      <tr><td>Затраченное время</td><td>${escapeHtml(data.durationVerbose)}</td></tr>
+      <tr><td>Правильных ответов</td><td>${data.correctCount} из ${data.total} (${data.percent}%)</td></tr>
+      <tr><td>Итоговая оценка</td><td><strong>${data.grade}</strong> (по 5-балльной шкале)</td></tr>
+    </table>
+
+    <table class="report">
+      <thead>
+        <tr>
+          <th style="width:40px;">№</th>
+          <th>Вопрос</th>
+          <th style="width:220px;">Выбранный ответ</th>
+          <th style="width:95px;text-align:center;">Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+    }
+
+    downloadReportBtn.addEventListener("click", () => {
+      if (!lastReportData) return;
+
+      const htmlContent = buildReportHtml(lastReportData);
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const safeLast = sanitizeFileName(lastReportData.lastName);
+      const safeClass = sanitizeFileName(lastReportData.studentClass);
+      const fileName = `otchet_${safeLast}_${safeClass}.html`;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
